@@ -1,0 +1,50 @@
+Student Identification
+-----------------------
+Full Name: William Tjandra
+UCLA ID: 506513789
+
+Completion Status
+-----------------
+All parts are working and complete:
+- Product abstract base class (provided)
+- Clothing derived class implementation
+- Book derived class implementation
+- Electronics derived class implementation
+- Virtual destructors implemented
+- Pure virtual functions implemented (getCategory, matchesKeyword, printInfo)
+- Manual memory management with new/delete in main.cpp
+- Polymorphism demonstrated through base-class pointers
+
+Test Cases and Verification
+---------------------------
+1. Basic functionality test (from main.cpp):
+   - Created Clothing object: "Hoodie", $29.99, size "M"
+   - Created Book object: "The AI Era", $12.50, author "J. Doe"
+   - Created Electronics object: "Bluetooth Speaker", $59.99, 24 months warranty
+   - Verified printInfo() output matches expected format exactly
+   - Verified all objects are properly deleted
+
+2. matchesKeyword() edge cases tested:
+   - Empty string keyword returns false
+   - Whitespace-only keyword ("   ") returns false
+   - Case-insensitive matching works (e.g., "HOODIE" matches "Hoodie")
+   - Substring matching works (e.g., "ood" matches "Hoodie")
+   - Clothing: searches both name and size fields
+   - Book: searches both name and author fields
+   - Electronics: searches name and warranty string ("24 months")
+
+3. Output format verification:
+   - Prices display with exactly 2 decimal places (using fixed and setprecision)
+   - Format matches exactly: "Category: X | Name: Y | Price: Z | [Additional field]"
+   - Each line ends with a newline character
+
+4. Memory management:
+   - All objects created with new are properly deleted
+   - No memory leaks (verified with valgrind if available)
+
+Notes
+-----
+- Used std::to_string() for converting warranty months to string in Electronics
+- Had to debug the warranty string conversion to make sure it worked with matchesKeyword()
+- Case-insensitive matching implemented by converting strings to lowercase before comparison
+- All virtual functions properly overridden in derived classes
